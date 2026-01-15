@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신문사설 검색바다</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">송서희의 신문사설 검색하기</h1>
+            <p class="subtitle">세상을 읽는 새로운 시선</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-container glass-panel">
+                <div class="search-type-selector">
+                    <label class="radio-label">
+                        <input type="radio" name="searchType" value="all" checked>
+                        <span>전체 검색</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="searchType" value="author">
+                        <span>작성자</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="searchType" value="background">
+                        <span>배경(Background)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="searchType" value="evidence">
+                        <span>증거(Evidence)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="searchType" value="fact">
+                        <span>사실(Fact)</span>
+                    </label>
+                </div>
+
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" placeholder="검색어를 입력하세요..." autocomplete="off">
+                    <button id="searchBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <main id="resultsArea" class="results-grid">
+            <!-- Results will be injected here -->
+            <div class="loading-spinner">데이터를 불러오는 중입니다...</div>
+        </main>
+    </div>
+
+    <!-- Modal for details -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
